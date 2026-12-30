@@ -116,6 +116,9 @@
           <button id="btnExportJson" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 transition">
             <i data-lucide="save" class="w-3.5 h-3.5"></i>JSON保存
           </button>
+          <button id="btnClearAllImages" type="button" title="数値・解説は残して全キャラの添付画像だけ削除（バックアップ軽量化）" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-200/40 transition">
+            <i data-lucide="image-off" class="w-3.5 h-3.5"></i>画像一括削除
+          </button>
           <label class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 transition cursor-pointer">
             <i data-lucide="upload" class="w-3.5 h-3.5"></i>読込
             <input id="inputImportJson" type="file" accept=".json,application/json" class="hidden" />
@@ -2184,7 +2187,7 @@
         } else if (specType === 'parts_aoe') {
           sp = (Number(specSkill) || 0) * effAtkRatio * skillDmgMult * skillCommon * (enemy === 'pierce' ? 2.0 : 1.0) * elemMult;
         }
-        const nk = (Number(burstNuke) || 0) * effAtkRatio * skillDmgMult * (1 + critBonus) * elemMult;
+        const nk = (Number(burstNuke) || 0) * effAtkRatio * skillDmgMult * distMult * (1 + critBonus) * elemMult;
         return norm + sk + sp + nk;
       };
 
@@ -2583,8 +2586,11 @@
       });
       $('btnDelChar').addEventListener('click', () => {
         if (chars.length <= 1) { showToast('最低1キャラは残してください'); return; }
+        const target = chars.find(x => x.id === selectedCharId);
+        if (!target) return;
+        if (!confirm(`「${target.name}」のキャラデータを削除しますか？（この操作は取り消せません）`)) return;
         chars = chars.filter(x => x.id !== selectedCharId); selectedCharId = chars[0].id;
-        saveStorage(); renderAll(); showToast('削除しました');
+        saveStorage(); renderAll(); showToast(`「${target.name}」を削除しました`);
       });
 
       // Editor inputs
@@ -3050,6 +3056,14 @@
       $('btnExportJson').addEventListener('click', () => {
         downloadText(JSON.stringify({ app: 'nikke-3tab-noapi-calc', version: 6, savedAt: new Date().toISOString(), env, chars }, null, 2), 'nikke_analyzer_backup.json', 'application/json');
         showToast('JSONデータを保存しました');
+      });
+      $('btnClearAllImages').addEventListener('click', () => {
+        const totalImgs = chars.reduce((sum, c) => sum + (Array.isArray(c.images) ? c.images.length : 0), 0);
+        if (totalImgs === 0) { showToast('削除できる添付画像はありません'); return; }
+        if (!confirm(`全キャラの添付画像（計 ${totalImgs} 枚）を削除しますか？\n※数値・スキル解説・設定はそのまま残ります。`)) return;
+        chars.forEach(c => { c.images = []; });
+        saveStorage(); renderAll();
+        showToast(`添付画像 ${totalImgs} 枚を一括削除しました`);
       });
       $('inputImportJson').addEventListener('change', e => {
         const f = e.target.files?.[0]; if (!f) return;
