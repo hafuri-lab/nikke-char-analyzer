@@ -218,6 +218,10 @@
             <label class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 ml-1 cursor-pointer select-none">
               <input id="chkShowDuo" type="checkbox" checked class="accent-pink-600 rounded" />＋リバーレリオ併記
             </label>
+            <div class="inline-flex rounded-xl bg-[var(--surface-soft)] p-0.5 border border-[var(--border)] ml-1">
+              <button type="button" data-rank-limit="15" class="seg-btn active text-xs font-semibold px-2.5 py-1.5 rounded-lg">上位15位</button>
+              <button type="button" data-rank-limit="0" class="seg-btn text-xs font-semibold px-2.5 py-1.5 rounded-lg">全件</button>
+            </div>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="text-[11px] font-bold text-[var(--muted)]">属性:</span>
@@ -961,10 +965,10 @@
       {
         id: 'neon_vision_eye', name: 'ネオン：ビジョン・アイ', shotTriggerSkill: true, p1SkillSource: 's1', s1Analysis: '【超健康体】無敵3秒・デバフ免疫∞で耐久面が優秀。フルチャージ命中時、ボス（ターゲット）限定で437.98%（超火力時は700.77%）の追加ダメージが発生し主砲となる。', s2Analysis: '【超火力チャージ】開幕ゲージ100＆フルバ終了時Bゲージ加速。フルバ発動時に攻+80.04%（超火力時は計115.09%）を獲得する自己バフの要。', bsAnalysis: '【超火力解放 (CT40s)】ゲージ100消費で攻ダメ+155.24%＋爆発範囲200%の超火力モードへ突入。180秒戦では先撃ちで超火力3回・チャージ2回を回す設計。', shareNote: '自己バースト中と他バ・B外の「S1フルチャージ追撃」が火力の柱。長押し連射RLで発数を稼ぐほどS1追撃がそのまま伸びるため、装弾数・チャージ速度の恩恵が極めて大きい。', charClass: '火力型', burst: 'III', code: '電撃', weapon: 'RL',
         highlight: false, pinned: true,
-        weaponMult: 153.25, baseShots: 7, baseCoreMult: 200, cntStrong: 3, cntWeak: 2, cntOther: 4,
+        weaponMult: 153.25, baseShots: 7.5, baseCoreMult: 200, cntStrong: 3, cntWeak: 2, cntOther: 4,
         selfCoreBuff: 0, selfPartsBuff: 0, pierce: false,
-        p1Atk: 115.09, p1Dmg: 155.24, p1Skill: 4905.39, p1BurstNuke: 0, p1SpecSkill: 0, p1SpecType: 'none',
-        p1wAtk: 80.04, p1wDmg: 110.21, p1wSkill: 3065.86, p2Atk: 80.04, p2Dmg: 0, p2Skill: 3065.86, p3Atk: 0, p3Dmg: 0, p3Skill: 3065.86,
+        p1Atk: 115.09, p1Dmg: 155.24, p1Skill: 5255, p1BurstNuke: 0, p1SpecSkill: 0, p1SpecType: 'none',
+        p1wAtk: 80.04, p1wDmg: 110.21, p1wSkill: 3285, p2Atk: 80.04, p2Dmg: 0, p2Skill: 3285, p3Atk: 0, p3Dmg: 0, p3Skill: 3285,
         summary: '長押し連射型のB3電撃RLアタッカー。火力ゲージ100消費の「超火力」バーストで攻+115%・攻ダメ+155%＋ボス限定追加ダメ700.77%を叩き出す。180秒戦では先撃ちで超火力3回を狙うのが基本。',
         synergy: '自己バフが極めて厚いため、クラウン等の汎用バフによる伸び率は控えめ（希釈注意）。一方、水着アニスやメイデンのようなフルバ時バフ持ちとは相性が良い。',
         ratings: { anomaly: 9, soloRaid: 9, unionRaid: 9, campaign: 8, tower: 10 },
@@ -975,10 +979,10 @@
       {
         id: 'cinderella_cw_mg', name: '水着シンデレラ (MG)', p1SkillSource: 's1', s1Analysis: '【ビューティー・フル】永続攻ダメ+24%＋5秒ごとの900%追撃＋味方200発ごとにBゲージ+12%加速。MGの高い発射レートと噛み合い常時ダメージを稼ぐ。', s2Analysis: '【モードスワップ】永続攻+29%に加え、MG形態ではコアダメ+26%＆自己フルバ時にコア活性化敵全体へ833.79%のコア命中ダメージを叩き込む。', bsAnalysis: '【ガラスの靴・フルコンタクトW (CT40s)】10秒間攻+65%・攻ダメ+92%の自己バフ＋攻撃力最大敵1機へ6000%の特大単体バーストダメージ。', shareNote: '大部分が自己バースト中のダメージで、その中でも「自バ_通常（MG連射）」と「自バ_バースト（6000%単体）」が大半を占める。通常攻撃やS2追加ダメージはコアヒットするため、コア有無の影響が非常に大きい。', charClass: '火力型', burst: 'III', code: '鉄甲', weapon: 'MG',
         highlight: true, pinned: true,
-        weaponMult: 5.57, baseShots: 500, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
+        weaponMult: 5.57, baseShots: 410, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
         selfCoreBuff: 26, selfPartsBuff: 0, pierce: false,
-        p1Atk: 94, p1Dmg: 116, p1Skill: 1800, p1BurstNuke: 6000, p1SpecSkill: 833.79, p1SpecType: 'core_only',
-        p1wAtk: 0, p1wDmg: 0, p1wSkill: 0, p2Atk: 29, p2Dmg: 24, p2Skill: 1800, p3Atk: 29, p3Dmg: 24, p3Skill: 1800,
+        p1Atk: 94, p1Dmg: 116, p1Skill: 1550, p1BurstNuke: 5050, p1SpecSkill: 833.79, p1SpecType: 'core_only',
+        p1wAtk: 0, p1wDmg: 0, p1wSkill: 0, p2Atk: 29, p2Dmg: 24, p2Skill: 1550, p3Atk: 29, p3Dmg: 24, p3Skill: 1400,
         summary: 'トップクラスのDPSを誇る鉄甲MG形態。コアダメージ+26%とコア活性化敵全体への833.79%コア命中スキル＋単体6000%バーストで、コアのある単体ボスにおいて全アタッカー最上位の火力を出す。',
         synergy: '最近のB3としては自己バフ過多になりにくく、クラウンのリロード速度バフやクリティカル系バッファーと好相性。味方200発ごとにBゲージ+12%加速の支援価値も高い。',
         ratings: { anomaly: 10, soloRaid: 10, unionRaid: 10, campaign: 9, tower: 10 },
@@ -989,10 +993,10 @@
       {
         id: 'cinderella_cw_sr', name: '水着シンデレラ (貫通SR)', fixedCharge: true, p1SkillSource: 's1', s1Analysis: '【ビューティー・フル】2連続リロードで狙撃モードへ移行（貫通特化・フルチャ155.33%・チャージ時間1秒固定）。5秒ごとの900%追撃とBゲージ加速は共通。', s2Analysis: '【モードスワップ】SR形態ではパーツダメ+26.21%＆自己フルバ時に敵全体（パーツ含む）へ1189.66%ダメージ。複数パーツ持ちボスで真価を発揮。', bsAnalysis: '【ガラスの靴・フルコンタクトW (CT40s)】MG形態と同じく攻+65%・攻ダメ+92%＋単体6000%バースト。貫通2HITと組み合わせた瞬発力が魅力。', shareNote: '通常攻撃（貫通SR）と単体6000%バースト、さらにパーツ巻き込み時のS2（1189.66%）が柱。単体・コア無しではMGに譲るが、常時貫通・複数パーツボスでは通常とS2が跳ね上がりMGを上回る。', charClass: '火力型', burst: 'III', code: '鉄甲', weapon: 'SR',
         highlight: true, pinned: false,
-        weaponMult: 155.33, baseShots: 8, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
+        weaponMult: 155.33, baseShots: 8.6, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
         selfCoreBuff: 0, selfPartsBuff: 26.21, pierce: true,
-        p1Atk: 94, p1Dmg: 116, p1Skill: 1800, p1BurstNuke: 6000, p1SpecSkill: 1189.66, p1SpecType: 'parts_aoe',
-        p1wAtk: 0, p1wDmg: 0, p1wSkill: 0, p2Atk: 29, p2Dmg: 24, p2Skill: 1800, p3Atk: 29, p3Dmg: 24, p3Skill: 1800,
+        p1Atk: 94, p1Dmg: 116, p1Skill: 1450, p1BurstNuke: 4300, p1SpecSkill: 1189.66, p1SpecType: 'parts_aoe',
+        p1wAtk: 0, p1wDmg: 0, p1wSkill: 0, p2Atk: 29, p2Dmg: 24, p2Skill: 1450, p3Atk: 29, p3Dmg: 24, p3Skill: 1300,
         summary: '2連続リロードで切り替える貫通特化SR形態。単体ではMGに劣るが、ウルトラ等の常時貫通・パーツ巻き込み可能なボスでは通常攻撃＋パーツ含む1189.66%が跳ね上がりMGを上回る。',
         synergy: '貫通ダメージバフやチャージダメージバフ（ベルベット等）の恩恵を受けやすい。リロード速度依存度はMGより低いため編成の自由度が広がる。',
         ratings: { anomaly: 10, soloRaid: 9, unionRaid: 10, campaign: 8, tower: 9 },
@@ -1003,10 +1007,10 @@
       {
         id: 'marian_queen', name: 'マリアン：クイーン', selfVuln: 5.05, p1SkillSource: 's1', p1S2Ratio: 0.6425, s1Analysis: '【意思の鋭槍】4秒周期（自己B中は2秒周期）で125.51%×7発（878.57%）のダークマターの槍を発射し、解除不可の「被ダメ+5.05%」を常時付与する継続火力＆支援スキル。', s2Analysis: '【世界の模倣】自己B中は通常2回ごとに14.06%の強制コア命中追撃（コア+24.64%込みで224.64%換算）＋槍周期2秒短縮。他B中は順番攻撃ダメ+85.17%で非バースト区間も失速しない。', bsAnalysis: '【遥かなる新世界 (CT40s)】弾丸チャージ100%・MG立ち上げ速度+100%で即座に最高速連射へ移行しつつ、攻+78.4%・攻ダメ+78.14%＋敵全体1346.4%バーストを放つ。', shareNote: '自己バースト中の「自バ_S2（通常2回ごとの強制コア命中追撃）」と「自バ_S1（2秒周期の槍）」が圧倒的シェアを占める。強制コア命中ゆえコア無しボスでも高水準だが、通常MGのコアヒットも重なるとさらに伸びる。', charClass: '火力型', burst: 'III', code: '灼熱', weapon: 'MG',
         highlight: true, pinned: true,
-        weaponMult: 5.57, baseShots: 500, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
+        weaponMult: 5.57, baseShots: 390, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
         selfCoreBuff: 24.64, selfPartsBuff: 0, pierce: false,
-        p1Atk: 78.4, p1Dmg: 83.19, p1Skill: 12288.95, p1BurstNuke: 1346.4, p1SpecSkill: 0, p1SpecType: 'none',
-        p1wAtk: 0, p1wDmg: 0, p1wSkill: 0, p2Atk: 0, p2Dmg: 5.05, p2Skill: 4067.12, p3Atk: 0, p3Dmg: 5.05, p3Skill: 2196.43,
+        p1Atk: 78.4, p1Dmg: 78.14, p1Skill: 15250, p1BurstNuke: 1346.4, p1SpecSkill: 0, p1SpecType: 'none',
+        p1wAtk: 0, p1wDmg: 0, p1wSkill: 0, p2Atk: 0, p2Dmg: 0, p2Skill: 5050, p3Atk: 0, p3Dmg: 0, p3Skill: 2700,
         summary: '灼熱MGのB3主砲。S1の「ダークマターの槍」（125.51%×7＝878.57%／4秒周期、自己B中は2秒周期）＋常時被ダメ+5.05%デバフに加え、自己B中は通常2回ごとに14.06%の強制コア命中追撃（224.64%換算）と弾丸チャージ100%・立ち上げ速度+100%で圧倒的な継続火力を誇る。他B中も順番攻撃ダメ+85.17%で失速しにくい。',
         synergy: '自己バフは自己B中のみ（攻+78.4%／攻ダメ+78.14%）で非バースト区間は素の数値に近いため、クラウンやリター等の外部攻撃・攻ダメバフによる伸び幅が非常に大きい。さらに解除不可の被ダメ+5.05%デバフで味方全体の火力も底上げできる。',
         ratings: { anomaly: 10, soloRaid: 10, unionRaid: 10, campaign: 10, tower: 10 },
@@ -1061,12 +1065,12 @@
         shareNote: '総ダメージの大半を「自バ_S1（1/2/3発ごとの分配ダメージ）」が占める。分配ダメージはコアヒットしないためコア有無のブレが小さく、チャージ速度（リバーレリオ等）と分配ダメUP（メイドマスト等）で大きく伸びる。',
         charClass: '火力型', burst: 'III', code: '風圧', weapon: 'RL',
         highlight: true, pinned: true,
-        weaponMult: 85.94, baseShots: 13, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
+        weaponMult: 85.94, baseShots: 15.8, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
         selfCoreBuff: 0, selfPartsBuff: 0, pierce: false,
-        p1Atk: 115.12, p1Dmg: 18, p1Skill: 7350, p1BurstNuke: 0, p1SpecSkill: 0, p1SpecType: 'none',
+        p1Atk: 115.12, p1Dmg: 18, p1Skill: 8950, p1BurstNuke: 0, p1SpecSkill: 0, p1SpecType: 'none',
         p1wAtk: 0, p1wDmg: 0, p1wSkill: 0,
-        p2Atk: 0, p2Dmg: 0, p2Skill: 2450,
-        p3Atk: 0, p3Dmg: 0, p3Skill: 2073,
+        p2Atk: 0, p2Dmg: 0, p2Skill: 2980,
+        p3Atk: 0, p3Dmg: 0, p3Skill: 2520,
         summary: '0.3秒チャージRLの高速連射でS1の3段階分配ダメージを叩き込む風圧B3主砲。リバーレリオのチャ速支援・メイドマストの分配ダメ支援・アニス：スターの爆発ダメ支援と噛み合う。',
         synergy: '自己バフは攻撃力寄り（攻+115.12%）で攻ダメ・分配ダメ枠が空いているため、スターアニス・クラウン・メイドマスト・リバーレリオとの相乗効果が非常に大きい。',
         ratings: { anomaly: 9, soloRaid: 10, unionRaid: 9, campaign: 9, tower: 10 },
@@ -1083,12 +1087,12 @@
         shareNote: '自己バースト中の「フルアクティブ2発（チャージ砲＋15連オートファイア）」と、非バースト中も途切れないS1の5連オートファイアが柱。コア無しでも極めて高い単体火力を維持できる。',
         charClass: '火力型', burst: 'III', code: '水冷', weapon: 'SR',
         highlight: true, pinned: true,
-        weaponMult: 172.6, baseShots: 6.5, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
+        weaponMult: 172.6, baseShots: 6.0, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
         selfCoreBuff: 0, selfPartsBuff: 62.64, pierce: false,
-        p1Atk: 73.92, p1Dmg: 84.48, p1Skill: 8268, p1BurstNuke: 1074, p1SpecSkill: 0, p1SpecType: 'none',
+        p1Atk: 73.92, p1Dmg: 84.48, p1Skill: 11700, p1BurstNuke: 2400, p1SpecSkill: 0, p1SpecType: 'none',
         p1wAtk: 0, p1wDmg: 0, p1wSkill: 0,
-        p2Atk: 73.92, p2Dmg: 0, p2Skill: 3704,
-        p3Atk: 0, p3Dmg: 0, p3Skill: 3134,
+        p2Atk: 73.92, p2Dmg: 0, p2Skill: 4050,
+        p3Atk: 0, p3Dmg: 0, p3Skill: 3400,
         summary: 'チャージ3.2秒固定の2連フルアクティブ砲と15連オートファイアで圧倒的な単体火力を叩き出す水冷SR主砲。常時被ダメ+4.2%デバフとパーツダメ+62.64%も備える。',
         synergy: 'B3突入時攻+73.92%・BS攻ダメ+84.48%とバランス良く自前で持つため単体性能が極めて高く、アニス：スター＆クラウンや宝物ヘルム（水冷同属性）とも好相性。',
         ratings: { anomaly: 10, soloRaid: 10, unionRaid: 10, campaign: 9, tower: 10 },
@@ -1096,10 +1100,99 @@
         olTags: ['有利コード最優先', '攻撃力最優先', 'BS中チャ速無効', 'パーツ戦適正高'],
         olGuide: '【最優先】有利コード・攻撃力4箇所。【次点】最大装弾数・クリティカルダメージ。バースト中のフルアクティブはチャージ時間3.2秒固定のため、チャージ速度OLの優先度は低め。',
         images: []
+      },
+      {
+        id: 'liberalio', name: 'リバーレリオ', shotTriggerSkill: true, coreHitDmgBuff: 20.83, p1SkillSource: 's1',
+        s1Analysis: '【静かな深淵】フルバ突入時に自身攻+160%(3秒)＆最低攻撃力B3へ発動者基準チャ速+12.74%(10秒)。フルチャ命中ごとに40.5%×5回(202.5%)追加ダメ、コア命中時は攻ダメ+20.83%(60秒)を維持。',
+        s2Analysis: '【奇妙な海流】ターゲット(ボス)へのフルチャ命中で永続攻ダメ+231%(激流)を獲得。雑魚敵へはチャージ1秒固定(緩流)へ切り替わり、自身のチャ速バフ/デバフを無効化(OL・キューブは有効)。',
+        bsAnalysis: '【水底の世界 (CT40s)】10秒間自身攻ダメ+50%に加え、敵全体へ最終攻撃力925%の特大バースト追加ダメージを叩き込む。',
+        shareNote: '永続攻ダメ+231%とフルチャごとの202.5%追撃により、他バ・B外でも火力が高水準。さらにコア命中時の攻ダメ+20.83%とSR200%コア倍率が重なるためコア有りボスで大きく伸びる。',
+        charClass: '火力型', burst: 'III', code: '風圧', weapon: 'SR',
+        highlight: false, pinned: false,
+        weaponMult: 172.6, baseShots: 5.5, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
+        selfCoreBuff: 0, selfPartsBuff: 0, pierce: false,
+        p1Atk: 48, p1Dmg: 281, p1Skill: 1150, p1BurstNuke: 925, p1SpecSkill: 0, p1SpecType: 'none',
+        p1wAtk: 0, p1wDmg: 0, p1wSkill: 0,
+        p2Atk: 48, p2Dmg: 231, p2Skill: 1150,
+        p3Atk: 0, p3Dmg: 231, p3Skill: 1050,
+        summary: 'ボス相手の永続攻ダメ+231%と全体925%バーストを備える風圧SR主砲。味方B3へのチャージ速度+12.74%（発動者基準）支援で黒紅蓮やネオンの相棒としても最有力。',
+        synergy: '自前で攻ダメ+231〜281%を持つため攻ダメバフは希釈しやすい一方、攻撃力バフ・被ダメUP・クリティカル系との相性が良い。黒紅蓮・ネオンの相棒枠としてトップクラス。',
+        ratings: { anomaly: 9, soloRaid: 10, unionRaid: 10, campaign: 9, tower: 10 },
+        cube: 'リロード速度 / チャージ速度',
+        olTags: ['有利コード・攻撃力最優先', 'チャ速でS1支援＆手数増', '装弾1〜2箇所'],
+        olGuide: '【最優先】有利コード・攻撃力4箇所（黒紅蓮等より攻撃力を高く保ち、味方へS1チャ速支援を飛ばす調整にも重要）。【重要】チャージ速度2〜4箇所（バフ無効だがOLは有効）。',
+        images: []
+      },
+      {
+        id: 'cinderella', name: 'シンデレラ', fixedCharge: true, shotTriggerSkill: true, p1SkillSource: 's1',
+        s1Analysis: '【汚れなきガラス】B3突入時に最終最大HPの2.71%分の攻撃力UP(10秒・防御型高HP換算で約+113%相当)。フルチャ後はリロードまでチャ速+100%で高速連射しつつ、命中ごとに136.6%追加ダメージを連発。',
+        s2Analysis: '【曇りなき鏡】戦闘開始＆B3突入時に最大HP96%のデコイを展開。デコイ生存中は3秒ごとに最大HP+1.6%（最大12スタック＝+19.2%）を蓄積し、S1攻撃力変換とBS追加回数を底上げする。',
+        bsAnalysis: '【ガラスの靴・フルコンタクト (CT40s)】1365.92%×10回の順番攻撃に加え、美しさ12スタック時は28.9%×12×10回の追加ダメージが発生し、単体ボスへ累計17,127%の特大バーストを叩き込む。',
+        shareNote: '防御型ながら最大HP依存の攻撃力変換＋チャ速100%連射のS1追加ダメ＋累計17,127%の10連バーストで圧倒的な単体火力を誇る。バーストとS1追撃比率が高いためコア無しでも失速しにくい。',
+        charClass: '防御型', burst: 'III', code: '電撃', weapon: 'RL',
+        highlight: false, pinned: false,
+        weaponMult: 64.22, baseShots: 22.0, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
+        selfCoreBuff: 0, selfPartsBuff: 0, pierce: false,
+        p1Atk: 113, p1Dmg: 0, p1Skill: 3000, p1BurstNuke: 17127, p1SpecSkill: 0, p1SpecType: 'none',
+        p1wAtk: 0, p1wDmg: 0, p1wSkill: 0,
+        p2Atk: 113, p2Dmg: 0, p2Skill: 3000,
+        p3Atk: 0, p3Dmg: 0, p3Skill: 2650,
+        summary: '防御型の圧倒的HPを攻撃力へ変換し、装弾24発の無チャージ連射と累計17,127%の10連バーストを放つ電撃B3主砲。単体ボス戦で攻ダメ枠が空いておりバッファー伸びも極めて高い。',
+        synergy: '自前の攻ダメバフが0%のため、クラウン・アニス：スター・ルージュ（最大HP増）・水着アニス・冬メイデンなど電撃＆HP支援との相乗効果が非常に大きい。',
+        ratings: { anomaly: 10, soloRaid: 10, unionRaid: 10, campaign: 9, tower: 10 },
+        cube: 'リロード速度 / 弾丸チャージ / 最大HP',
+        olTags: ['有利コード・攻撃力最優先', '装弾数で連射維持', 'チャ速不要(S1で100%)'],
+        olGuide: '【最優先】有利コード・攻撃力4箇所。【重要】最大装弾数（リロードでS1チャ速100%が解除されるため、装弾を盛るほど連射維持率が向上）。チャージ速度は不要。',
+        images: []
+      },
+      {
+        id: 'diesel_winter_sweets', name: 'ディーゼル：ウィンタースイーツ', skillDmgOnly: true, selfVuln: 25.09, selfVulnP1Only: true, p1SkillSource: 'bs',
+        s1Analysis: '【あーあー、マイクテスト】初回FBが後撃ちならクライマックス状態へ移行し、永続クリダメ+20.28%＆毎FB時に持続ダメージ+235.03%(10秒)を獲得する。',
+        s2Analysis: '【歌います！】フルチャ攻撃で持続ダメージ+318.14%×2スタック(+636.28%・3秒)を維持しつつ、毎FB時にターゲットへ63.33%×9秒(569.97%)の持続ダメージを付与。パーツ破壊時は持続ダメ+68.04%。',
+        bsAnalysis: '【ラララ♬ (CT40s)】敵全体へ被ダメ+25.09%(10秒)＆18.43%×9秒、さらにターゲットへ181.2%×9秒の持続ダメージを付与し、S2と合わせて計2,366.64%に約871%の持続ダメバフが乗る。',
+        shareNote: '最大871%もの持続ダメージバフは持続スキルにのみ適用され、通常RLには乗らない。そのため通常攻撃比率が小さくコア有無の影響を受けにくい一方、外部の攻ダメバフは希釈されやすい。',
+        charClass: '火力型', burst: 'III', code: '灼熱', weapon: 'RL',
+        highlight: false, pinned: false,
+        weaponMult: 153.25, baseShots: 6.0, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
+        selfCoreBuff: 0, selfPartsBuff: 0, pierce: false,
+        p1Atk: 0, p1Dmg: 871, p1Skill: 2950, p1BurstNuke: 0, p1SpecSkill: 0, p1SpecType: 'none',
+        p1wAtk: 0, p1wDmg: 0, p1wSkill: 0,
+        p2Atk: 0, p2Dmg: 871, p2Skill: 720,
+        p3Atk: 0, p3Dmg: 636, p3Skill: 180,
+        summary: '合計+871%の破格の持続ダメージバフと被ダメ+25.09%デバフを併せ持つ灼熱RLアタッカー（クライマックス後撃ち運用想定）。コア有無に左右されない安定したスキル火力が強み。',
+        synergy: '自前で攻撃力バフを持たず攻ダメ枠（持続ダメ+871%）が過密なため、攻撃力バフ・クリティカル系・被ダメUP持ち（ミランダ・メイドマスト＆アンカー・新ブリッド等）と好相性。',
+        ratings: { anomaly: 9, soloRaid: 9, unionRaid: 9, campaign: 8, tower: 9 },
+        cube: 'リロード速度（Lv.7以上でS2維持）',
+        olTags: ['有利コード・攻撃力最優先', 'クリ率有効', '装弾数は基本不要'],
+        olGuide: '【最優先】有利コード・攻撃力4箇所（自己攻撃力バフが無いため極めて重要）。【次点】クリティカル率。リロード速度キューブLv.7以上があれば装弾OLなしでもS2スタックを維持可能。',
+        images: []
+      },
+      {
+        id: 'mihara_bonding_chain', name: 'ミハラ：ボンディングチェーン', skillDmgOnly: true, p1SkillSource: 's1',
+        s1Analysis: '【ボディコンタクト】開幕＆自己FB終了時にキャプチャーチェーン10回を装填し、50.06%×10発＋解除不可の持続ダメージ「チェーンバインド」(25.08%/秒・最大20スタック)を永続付与する。',
+        s2Analysis: '【タイタンアップ】FB中の通常攻撃40回ごとにチェーンバインドを+1スタックし、B3突入時は自身に持続ダメージ+59.98%(10秒)を付与する。',
+        bsAnalysis: '【ボンディングペイン (CT40s)】チェーンバインドのスタック数をコピーして50.05%/秒×最大20スタック×10秒（最大10,010%）の「プリング・チェーン」持続ダメージへ変換する。',
+        shareNote: '解除不可の持続ダメージが全区間を通して安定して入り続けるため、コア無しボスやデバフ免疫ボス（インディビリア等）でも高水準を維持。バーストを撃たない置物運用でも強力なのが特徴。',
+        charClass: '火力型', burst: 'III', code: '灼熱', weapon: 'MG',
+        highlight: false, pinned: false,
+        weaponMult: 5.57, baseShots: 380, baseCoreMult: 200, cntStrong: 5, cntWeak: 0, cntOther: 4,
+        selfCoreBuff: 0, selfPartsBuff: 0, pierce: false,
+        p1Atk: 0, p1Dmg: 60, p1Skill: 11200, p1BurstNuke: 0, p1SpecSkill: 0, p1SpecType: 'none',
+        p1wAtk: 0, p1wDmg: 0, p1wSkill: 0,
+        p2Atk: 0, p2Dmg: 60, p2Skill: 5200,
+        p3Atk: 0, p3Dmg: 0, p3Skill: 4100,
+        summary: '解除不可の最大20スタック持続ダメージで全区間安定した火力を稼ぐ灼熱MGアタッカー。自己攻撃力バフが空いているため外部攻撃力バッファーの恩恵が非常に大きく、置物運用も可能。',
+        synergy: '自前の攻撃力バフが0%のため、クラウン・アニス：スター・メイドマスト・宝物ミランダ等の攻撃力＆クリティカル支援で大きく伸びる。インディビリア特効としても優秀。',
+        ratings: { anomaly: 10, soloRaid: 9, unionRaid: 9, campaign: 8, tower: 9 },
+        cube: 'リロード速度 / 弾丸チャージ',
+        olTags: ['有利コード・攻撃力最優先', '装弾2箇所以上(600発目安)', 'コア無し適正◎'],
+        olGuide: '【最優先】有利コード・攻撃力4箇所（攻撃力バフを持たないため最重要）。【重要】最大装弾数2箇所以上（600発以上確保するとFB中の40発ごとのスタック蓄積が途切れにくい）。',
+        images: []
       }
     ];
 
-    let env = { enemy: 'no_core', buff: 'solo', filter: 'III', codeFilter: 'all', span: 'raid180', viewMode: 'ranking', skillFb: false, supportRatio: 0.834, defenderRatio: 0.720, rankPreset: 'solo_ammo100_nocore', unit: 'dmg', showDuo: true, bufferTargetId: '', olWithSquad: true, commonDef: 100, commonOl: { ammo: 100, reloadSpd: 30, elem: 0, atk: 0, chgSpd: 0, chgDmg: 0, critRate: 0, critDmg: 0 } };
+    const DATA_SYNC_VERSION = '2026-12-30-v2';
+    let env = { enemy: 'no_core', buff: 'solo', filter: 'III', codeFilter: 'all', span: 'raid180', viewMode: 'ranking', skillFb: false, supportRatio: 0.834, defenderRatio: 0.720, rankPreset: 'solo_ammo100_nocore', unit: 'dmg', showDuo: true, rankLimit: 15, bufferTargetId: '', olWithSquad: true, commonDef: 100, commonOl: { ammo: 100, reloadSpd: 30, elem: 0, atk: 0, chgSpd: 0, chgDmg: 0, critRate: 0, critDmg: 0 } };
     let chars = JSON.parse(JSON.stringify(DEFAULT_CHARS));
     let activeMainTab = 'compare'; // 'compare' | 'roster' | 'detail'
     let selectedCharId = chars[0].id;
@@ -1120,11 +1213,11 @@
     function fmtNum(n) { return Number.isFinite(n) ? Math.round(n).toLocaleString('ja-JP') : '0'; }
 
     function saveStorage() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ env, chars, activeMainTab, selectedCharId })); }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ dataVersion: DATA_SYNC_VERSION, env, chars, activeMainTab, selectedCharId })); }
       catch (e) {
         try {
           const lite = chars.map(c => ({ ...c, images: [] }));
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ env, chars: lite, activeMainTab, selectedCharId }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ dataVersion: DATA_SYNC_VERSION, env, chars: lite, activeMainTab, selectedCharId }));
         } catch (e2) {}
       }
     }
@@ -1136,28 +1229,31 @@
         const p = JSON.parse(raw);
         if (p.env) env = { ...env, ...p.env };
         if (Array.isArray(p.chars) && p.chars.length > 0) {
+          const needsRefresh = p.dataVersion !== DATA_SYNC_VERSION;
+          const normName = s => String(s || '').replace(/[\s　:：（）()]/g, '').toLowerCase();
           const defMap = Object.fromEntries(DEFAULT_CHARS.map(d => [d.id, d]));
-          const defByName = Object.fromEntries(DEFAULT_CHARS.map(d => [d.name, d]));
+          const defByNorm = Object.fromEntries(DEFAULT_CHARS.map(d => [normName(d.name), d]));
           const seenIds = new Set();
           chars = [];
           p.chars.forEach(x => {
             const byId = defMap[x.id];
-            const byName = !byId ? defByName[x.name] : null;
-            if (byId) {
-              if (!seenIds.has(byId.id)) {
-                seenIds.add(byId.id);
-                chars.push({ ...byId, ...x, selfVuln: x.selfVuln ?? byId.selfVuln, distDamage: x.distDamage ?? byId.distDamage, s1Analysis: x.s1Analysis || byId.s1Analysis, s2Analysis: x.s2Analysis || byId.s2Analysis, bsAnalysis: x.bsAnalysis || byId.bsAnalysis, shareNote: x.shareNote || byId.shareNote, p1SkillSource: x.p1SkillSource || byId.p1SkillSource, p1S2Ratio: x.p1S2Ratio ?? byId.p1S2Ratio, fixedCharge: x.fixedCharge ?? byId.fixedCharge, shotTriggerSkill: x.shotTriggerSkill ?? byId.shotTriggerSkill });
-              }
-            } else if (byName) {
-              if (!seenIds.has(byName.id)) {
-                seenIds.add(byName.id);
-                chars.push({ ...JSON.parse(JSON.stringify(byName)), images: Array.isArray(x.images) ? x.images : [], pinned: x.pinned ?? byName.pinned, highlight: x.highlight ?? byName.highlight });
+            const byName = !byId ? defByNorm[normName(x.name)] : null;
+            const matched = byId || byName;
+            if (matched) {
+              if (!seenIds.has(matched.id)) {
+                seenIds.add(matched.id);
+                if (needsRefresh || byName) {
+                  chars.push({ ...JSON.parse(JSON.stringify(matched)), images: Array.isArray(x.images) ? x.images : [], pinned: x.pinned ?? matched.pinned, highlight: x.highlight ?? matched.highlight });
+                } else {
+                  chars.push({ ...matched, ...x, selfVuln: x.selfVuln ?? matched.selfVuln, selfVulnP1Only: x.selfVulnP1Only ?? matched.selfVulnP1Only, skillDmgOnly: x.skillDmgOnly ?? matched.skillDmgOnly, coreHitDmgBuff: x.coreHitDmgBuff ?? matched.coreHitDmgBuff, distDamage: x.distDamage ?? matched.distDamage, s1Analysis: x.s1Analysis || matched.s1Analysis, s2Analysis: x.s2Analysis || matched.s2Analysis, bsAnalysis: x.bsAnalysis || matched.bsAnalysis, shareNote: x.shareNote || matched.shareNote, p1SkillSource: x.p1SkillSource || matched.p1SkillSource, p1S2Ratio: x.p1S2Ratio ?? matched.p1S2Ratio, fixedCharge: x.fixedCharge ?? matched.fixedCharge, shotTriggerSkill: x.shotTriggerSkill ?? matched.shotTriggerSkill });
+                }
               }
             } else {
               chars.push(x);
             }
           });
           DEFAULT_CHARS.forEach(d => { if (!chars.some(x => x.id === d.id)) chars.push(JSON.parse(JSON.stringify(d))); });
+          if (needsRefresh && (env.rankLimit === undefined || env.rankLimit === null)) env.rankLimit = 15;
         }
         if (['compare', 'roster', 'detail', 'squad'].includes(p.activeMainTab)) activeMainTab = p.activeMainTab;
         if (p.selectedCharId && chars.some(c => c.id === p.selectedCharId)) selectedCharId = p.selectedCharId;
@@ -1442,6 +1538,7 @@
       if ($('inputDefenderRatio')) $('inputDefenderRatio').value = Number(env.defenderRatio ?? 0.720).toFixed(3).replace(/0$/, '');
       document.querySelectorAll('[data-env-unit]').forEach(b => b.classList.toggle('active', b.dataset.envUnit === (env.unit || 'dmg')));
       if ($('chkShowDuo')) $('chkShowDuo').checked = env.showDuo !== false;
+      document.querySelectorAll('[data-rank-limit]').forEach(b => b.classList.toggle('active', Number(b.dataset.rankLimit) === Number(env.rankLimit ?? 15)));
       document.querySelectorAll('.view-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.viewMode === env.viewMode));
       ['ranking', 'phases', 'dilution', 'enemy_matrix', 'buffer_rank', 'ol_rank'].forEach(m => {
         const el = $('compareMode-' + m);
@@ -1502,7 +1599,7 @@
       filtered.forEach(c => {
         rawEntries.push({ c, m: calcRankPresetChar(c), isDuo: false });
         const desc = `${c.name || ''} ${c.s1Analysis || ''} ${c.summary || ''}`;
-        const canDuoLib = (env.showDuo !== false) && env.rankPreset !== 'max_ol_squad' && !c.fixedCharge && (c.id === 'neon_vision_eye' || /ブラックシャドウ/.test(desc) || (c.weapon === 'RL' && c.burst === 'III'));
+        const canDuoLib = (env.showDuo !== false) && env.rankPreset !== 'max_ol_squad' && !c.fixedCharge && (c.id === 'neon_vision_eye' || /ブラックシャドウ/.test(desc));
         if (canDuoLib) {
           const libBuff = { chgSpd: 15.5, reloadSpd: 30 };
           const totB = Math.max(1, (Number(c.cntStrong) || 0) + (Number(c.cntWeak) || 0) + (Number(c.cntOther) || 0));
@@ -1526,11 +1623,16 @@
           }
         }
       });
-      const list = rawEntries.sort((a, b) => b.m.total - a.m.total);
+      const fullList = rawEntries.sort((a, b) => b.m.total - a.m.total);
+      const limitN = Number(env.rankLimit ?? 15);
+      const list = (limitN > 0 && fullList.length > limitN) ? fullList.slice(0, limitN) : fullList;
       const isDualBar = list.some(x => x.m.dualBar);
       if ($('rankDualLegend')) $('rankDualLegend').classList.toggle('hidden', !isDualBar);
       const maxVal = list.length > 0 ? Math.max(1, list[0].m.total) : 1;
 
+      const truncNote = (limitN > 0 && fullList.length > limitN)
+        ? `<div class="text-right text-[11px] font-bold text-slate-500 pt-2 border-t border-slate-100">全${fullList.length}件中 上位${limitN}位まで表示中</div>`
+        : '';
       $('rankingBarsContainer').innerHTML = list.map((item, idx) => {
         const pct = Math.max(4, (item.m.total / maxVal) * 100);
         const barColor = item.c.highlight ? (item.c.weapon === 'SR' ? 'bg-amber-500' : 'bg-red-600') : 'bg-cyan-500';
@@ -1590,7 +1692,7 @@
             <div class="w-32 sm:w-40 text-right font-extrabold text-sm sm:text-lg text-emerald-700 tabular shrink-0 export-safe-text pt-1 sm:pt-0">${fmtMetric(item.m.total)}</div>
           </div>
         `;
-      }).join('') || '<p class="text-center text-sm text-slate-500 py-8">該当キャラがありません。</p>';
+      }).join('') + truncNote || '<p class="text-center text-sm text-slate-500 py-8">該当キャラがありません。</p>';
 
       const presetShort = {
         solo_ammo100_nocore: '射撃場・単体（装弾+100%・コア無し）',
@@ -2044,13 +2146,21 @@
       const chgDmgMult = (c.weapon === 'RL' || c.weapon === 'SR')
         ? (1 + ((Number(o.chgDmg) || 0) + (Number(b.chgDmg) || 0)) / 250)
         : 1.0;
-      const vulnMult = 1 + ((Number(b.vuln) || 0) + (Number(c.selfVuln) || 0)) / 100;
       const rangeAdd = rangeBonus ? 0.30 : 0;
 
-      const phaseVal = ({ atk, dmg, skill, burstNuke = 0, specSkill = 0, specType = 'none', isFb = true }) => {
-        const totalAtkPct = (Number(atk) || 0) + (Number(o.atk) || 0) + (Number(b.atk) || 0);
+      const phaseVal = ({ atk, dmg, skill, burstNuke = 0, specSkill = 0, specType = 'none', isFb = true, phaseType = 'p1' }) => {
+        const extAtkUptime = phaseType === 'p1' ? 1.0 : (phaseType === 'p2' ? 0.60 : 0.20);
+        const extDmgUptime = phaseType === 'p1' ? 1.0 : (phaseType === 'p2' ? 0.90 : 0.35);
+        const extOtherUptime = phaseType === 'p1' ? 1.0 : (phaseType === 'p2' ? 0.85 : 0.30);
+
+        const totalAtkPct = (Number(atk) || 0) + (Number(o.atk) || 0) + (Number(b.atk) || 0) * extAtkUptime;
         const effAtkRatio = Math.max(0.15, (baseAtkRef * (1 + totalAtkPct / 100) - enemyDef) / 160000);
-        const dmgMult = (1 + ((Number(dmg) || 0) + (Number(b.dmg) || 0)) / 100) * vulnMult;
+        const coreDmgExtra = (enemy === 'core' && Number(c.coreHitDmgBuff)) ? Number(c.coreHitDmgBuff) : 0;
+        const vulnSelf = (phaseType === 'p1' || !c.selfVulnP1Only) ? (Number(c.selfVuln) || 0) : 0;
+        const vulnMult = 1 + ((Number(b.vuln) || 0) * extOtherUptime + vulnSelf) / 100;
+        const selfDmgForNorm = c.skillDmgOnly ? 0 : (Number(dmg) || 0);
+        const normDmgMult = (1 + (selfDmgForNorm + coreDmgExtra + (Number(b.dmg) || 0) * extDmgUptime) / 100) * vulnMult;
+        const skillDmgMult = (1 + ((Number(dmg) || 0) + coreDmgExtra + (Number(b.dmg) || 0) * extDmgUptime) / 100) * vulnMult;
         const fbAdd = isFb ? 0.50 : 0;
         const coreAdd = enemy === 'core'
           ? Math.max(0, ((Number(c.baseCoreMult) || 200) - 100) / 100) + (Number(c.selfCoreBuff) || 0) / 100
@@ -2058,30 +2168,30 @@
         const normCommon = 1 + fbAdd + critBonus + coreAdd + rangeAdd;
         const pierceHits = (enemy === 'pierce' && c.pierce) ? 2.0 : 1.0;
         const partsMult = (enemy === 'pierce' && (Number(c.selfPartsBuff) || 0) > 0)
-          ? (1 + ((Number(dmg) || 0) + (Number(b.dmg) || 0) + (Number(c.selfPartsBuff) || 0)) / 100) / Math.max(0.1, (1 + ((Number(dmg) || 0) + (Number(b.dmg) || 0)) / 100))
+          ? (1 + (selfDmgForNorm + (Number(b.dmg) || 0) * extDmgUptime + (Number(c.selfPartsBuff) || 0)) / 100) / Math.max(0.1, (1 + (selfDmgForNorm + (Number(b.dmg) || 0) * extDmgUptime) / 100))
           : 1.0;
 
-        const projMult = c.weapon === 'RL' ? (1 + (Number(b.projExpDmg) || 0) / 100 * 0.35) : 1.0;
-        const distMult = hasDistDmg ? (1 + (Number(b.distDmg) || 0) / 100) : 1.0;
-        const norm = (Number(c.baseShots) || 0) * shotRateMult * (Number(c.weaponMult) || 0) * effAtkRatio * dmgMult * normCommon * chgDmgMult * projMult * pierceHits * partsMult * elemMult;
+        const projMult = c.weapon === 'RL' ? (1 + (Number(b.projExpDmg) || 0) * extOtherUptime / 100 * 0.35) : 1.0;
+        const distMult = hasDistDmg ? (1 + (Number(b.distDmg) || 0) * extOtherUptime / 100) : 1.0;
+        const norm = (Number(c.baseShots) || 0) * shotRateMult * (Number(c.weaponMult) || 0) * effAtkRatio * normDmgMult * normCommon * chgDmgMult * projMult * pierceHits * partsMult * elemMult;
         const skillMult = hasShotTrigger ? shotRateMult : 1.0;
         const skillCommon = 1 + (env.skillFb ? fbAdd : 0) + critBonus;
-        const sk = (Number(skill) || 0) * skillMult * effAtkRatio * dmgMult * distMult * skillCommon * elemMult;
+        const sk = (Number(skill) || 0) * skillMult * effAtkRatio * skillDmgMult * distMult * skillCommon * elemMult;
 
         let sp = 0;
         if (specType === 'core_only' && enemy === 'core') {
-          sp = (Number(specSkill) || 0) * effAtkRatio * dmgMult * (1 + (env.skillFb ? fbAdd : 0) + critBonus + 1.0 + (Number(c.selfCoreBuff) || 0) / 100) * elemMult;
+          sp = (Number(specSkill) || 0) * effAtkRatio * skillDmgMult * (1 + (env.skillFb ? fbAdd : 0) + critBonus + 1.0 + (Number(c.selfCoreBuff) || 0) / 100) * elemMult;
         } else if (specType === 'parts_aoe') {
-          sp = (Number(specSkill) || 0) * effAtkRatio * dmgMult * skillCommon * (enemy === 'pierce' ? 2.0 : 1.0) * elemMult;
+          sp = (Number(specSkill) || 0) * effAtkRatio * skillDmgMult * skillCommon * (enemy === 'pierce' ? 2.0 : 1.0) * elemMult;
         }
-        const nk = (Number(burstNuke) || 0) * effAtkRatio * dmgMult * (1 + critBonus) * elemMult;
+        const nk = (Number(burstNuke) || 0) * effAtkRatio * skillDmgMult * (1 + critBonus) * elemMult;
         return norm + sk + sp + nk;
       };
 
-      const p1s = phaseVal({ atk: c.p1Atk, dmg: c.p1Dmg, skill: c.p1Skill, burstNuke: c.p1BurstNuke, specSkill: c.p1SpecSkill, specType: c.p1SpecType, isFb: true });
-      const p1w = phaseVal({ atk: c.p1wAtk, dmg: c.p1wDmg, skill: c.p1wSkill, isFb: true });
-      const p2 = phaseVal({ atk: c.p2Atk, dmg: c.p2Dmg, skill: c.p2Skill, isFb: true });
-      const p3 = phaseVal({ atk: c.p3Atk, dmg: c.p3Dmg, skill: c.p3Skill, isFb: false });
+      const p1s = phaseVal({ atk: c.p1Atk, dmg: c.p1Dmg, skill: c.p1Skill, burstNuke: c.p1BurstNuke, specSkill: c.p1SpecSkill, specType: c.p1SpecType, isFb: true, phaseType: 'p1' });
+      const p1w = phaseVal({ atk: c.p1wAtk, dmg: c.p1wDmg, skill: c.p1wSkill, isFb: true, phaseType: 'p1' });
+      const p2 = phaseVal({ atk: c.p2Atk, dmg: c.p2Dmg, skill: c.p2Skill, isFb: true, phaseType: 'p2' });
+      const p3 = phaseVal({ atk: c.p3Atk, dmg: c.p3Dmg, skill: c.p3Skill, isFb: false, phaseType: 'p3' });
 
       const nS = Math.max(0, Number(c.cntStrong) || 0);
       const nW = Math.max(0, Number(c.cntWeak) || 0);
@@ -2420,6 +2530,7 @@
       document.querySelectorAll('[data-env-span]').forEach(b => b.addEventListener('click', () => { env.span = b.dataset.envSpan; saveStorage(); renderCompareView(); }));
       document.querySelectorAll('[data-env-unit]').forEach(b => b.addEventListener('click', () => { env.unit = b.dataset.envUnit; saveStorage(); renderCompareView(); }));
       if ($('chkShowDuo')) $('chkShowDuo').addEventListener('change', e => { env.showDuo = e.target.checked; saveStorage(); renderCompareView(); });
+      document.querySelectorAll('[data-rank-limit]').forEach(b => b.addEventListener('click', () => { env.rankLimit = Number(b.dataset.rankLimit); saveStorage(); renderCompareView(); }));
       if ($('selBufferTarget')) $('selBufferTarget').addEventListener('change', e => { env.bufferTargetId = e.target.value; saveStorage(); renderCompareView(); });
       if ($('selOlTarget')) $('selOlTarget').addEventListener('change', e => { env.bufferTargetId = e.target.value; saveStorage(); renderCompareView(); });
       if ($('chkOlWithSquad')) $('chkOlWithSquad').addEventListener('change', e => { env.olWithSquad = e.target.checked; saveStorage(); renderCompareView(); });
