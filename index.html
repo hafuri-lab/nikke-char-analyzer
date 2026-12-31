@@ -159,7 +159,11 @@
           <span class="text-xs font-extrabold text-slate-900">比較グラフ プリセット（射撃場想定・敵防御100）</span>
           <span class="text-[11px] text-[var(--muted)]">ワンクリックでランキング横棒の前提条件を切替</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+          <button type="button" data-rank-preset="pure_catalog" class="rank-preset-btn seg-btn text-left px-3 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/40">
+            <div class="text-xs font-extrabold">⓪ 純カタログ比較（OL0）</div>
+            <div class="text-[10px] opacity-80 mt-0.5">OL0/リロ0/倍率1.0・有利/非有利</div>
+          </button>
           <button type="button" data-rank-preset="solo_ammo100_nocore" class="rank-preset-btn seg-btn active text-left px-3 py-2.5 rounded-xl border border-[var(--border)] bg-white">
             <div class="text-xs font-extrabold">① 単体比較（装弾100%・コア無し）</div>
             <div class="text-[10px] opacity-80 mt-0.5">射撃場 / 有利・非有利 2本表示</div>
@@ -893,7 +897,7 @@
   <script>
     const STORAGE_KEY = 'nikke_3tab_ai_calc_v7';
     const CLASS_RATIO = { '火力型': 1.000, '支援型': 0.834, '防御型': 0.720 };
-    const CODE_COLOR = { '水冷': 'bg-sky-500', '灼熱': 'bg-rose-500', '風圧': 'bg-emerald-500', '鉄甲': 'bg-amber-500', '電撃': 'bg-purple-600' };
+    const CODE_COLOR = { '水冷': 'bg-sky-500', '灼熱': 'bg-red-600', '風圧': 'bg-emerald-500', '鉄甲': 'bg-amber-500', '電撃': 'bg-purple-600' };
 
     const GEMINI_PROMPT_TEMPLATE = `添付のNIKKE公式スキル紹介画像(Lv.10)を読み取り、以下の厳密な計算ルールに従ってJSONのみを出力してください。
 【最重要：すべての数値フィールドは「%」や「,」を付けない純粋な数値（例: 153.25, 12150）で出力すること】
@@ -1296,7 +1300,9 @@
         specVal = (Number(specSkill) || 0) * atkMult * dmgMult * skillCommon * (e.enemy === 'pierce' ? 2.0 : 1.0);
       }
 
-      const nukeVal = (Number(burstNuke) || 0) * (1 + (Number(atk) || 0) / 100) * (1 + (Number(dmg) || 0) / 100) * (1 + critAdd);
+      const nukeFbAdd = (e.skillFb && !c.burstNoFb) ? fbAdd : 0;
+      const nukeCommon = 1 + nukeFbAdd + critAdd;
+      const nukeVal = (Number(burstNuke) || 0) * atkMult * dmgMult * nukeCommon;
       return { total: (normVal + skillVal + specVal + nukeVal) * ratio, norm: normVal * ratio, skill: skillVal * ratio, spec: specVal * ratio, nuke: nukeVal * ratio };
     }
 
@@ -1360,7 +1366,7 @@
 
     function mergeSquadSupportBuffs(supports) {
       const hasHeal = supports.some(x => x.healsTeam);
-      const merged = { atk: 0, dmg: 0, chgSpd: 0, chgDmg: 0, reloadSpd: 0, critRate: 0, critDmg: 0, vuln: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 };
+      const merged = { atk: 0, dmg: 0, chgSpd: 0, chgDmg: 0, reloadSpd: 0, critRate: 0, critDmg: 0, vuln: 0, coreDmg: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 };
       supports.forEach(sup => {
         if (!sup || !sup.buff) return;
         Object.keys(merged).forEach(k => { merged[k] += (Number(sup.buff[k]) || 0); });
@@ -1375,9 +1381,9 @@
       const opt = getOptimalOlFor(c);
       const bestEnemy = c.pierce ? 'pierce' : 'core';
       const byId = id => BUILTIN_SUPPORTS.find(x => x.id === id);
-      const b1Pool = c.burst === 'I' ? [null] : [byId('sup_anis_star'), byId('sup_liter')].filter(Boolean);
-      const b2Pool = c.burst === 'II' ? [null] : [byId('sup_crown'), byId('sup_dorothy_goddess'), byId('sup_maid_mast_b2'), byId('sup_blanc')].filter(x => x && x.charId !== c.id);
-      const flexPool = [byId('sup_liberalio'), byId('sup_helm'), byId('sup_t_privaty'), byId('sup_maid_mast'), byId('sup_sanis')]
+      const b1Pool = c.burst === 'I' ? [null] : [byId('sup_anis_star'), byId('sup_little_mermaid'), byId('sup_miranda_t'), byId('sup_liter')].filter(x => x && x.charId !== c.id);
+      const b2Pool = c.burst === 'II' ? [null] : [byId('sup_crown'), byId('sup_dorothy_goddess'), byId('sup_nayuta'), byId('sup_maid_mast_b2'), byId('sup_anchor_im'), byId('sup_blanc')].filter(x => x && x.charId !== c.id);
+      const flexPool = [byId('sup_liberalio'), byId('sup_helm'), byId('sup_naga'), byId('sup_t_privaty'), byId('sup_maid_mast'), byId('sup_sanis')]
         .filter(x => x && x.charId !== c.id && (!x.codeOnly || x.codeOnly === c.code));
 
       let best = { total: -1, team: [], buff: {} };
@@ -1490,6 +1496,11 @@
       const cDef = Number(env.commonDef ?? 100);
       const baseOl = { ammo: Number(co.ammo) || 0, elem: Number(co.elem) || 0, atk: Number(co.atk) || 0, chgSpd: Number(co.chgSpd) || 0, chgDmg: Number(co.chgDmg) || 0, critDmg: Number(co.critDmg) || 0 };
       const baseCommonBuff = { reloadSpd: Number(co.reloadSpd) || 0, critRate: Number(co.critRate) || 0 };
+      if (preset === 'pure_catalog') {
+        const rAdv = calcCharAdvanced(c, { ol: {}, buff: {}, enemyDef: 100, elemAdv: true, rangeBonus: true, enemy: 'no_core', pureCatalog: true });
+        const rNon = calcCharAdvanced(c, { ol: {}, buff: {}, enemyDef: 100, elemAdv: false, rangeBonus: true, enemy: 'no_core', pureCatalog: true });
+        return { ...pack(rAdv, ''), dualBar: true, advTotal: scaleSpan(rAdv.total, c), nonAdvTotal: scaleSpan(rNon.total, c) };
+      }
       if (preset === 'solo_ammo100_nocore') {
         const rAdv = calcCharAdvanced(c, { ol: baseOl, buff: baseCommonBuff, enemyDef: cDef, elemAdv: true, rangeBonus: true, enemy: 'no_core' });
         const rNon = calcCharAdvanced(c, { ol: baseOl, buff: baseCommonBuff, enemyDef: cDef, elemAdv: false, rangeBonus: true, enemy: 'no_core' });
@@ -1511,7 +1522,7 @@
         const r = calcCharAdvanced(c, {
           ol: baseOl,
           buff: { atk: p1AtkB, dmg: p1DmgB, reloadSpd: relB, projExpDmg: projB, critRate: Number(co.critRate) || 0 },
-          enemyDef: cDef, elemAdv: (Number(co.elem) || 0) > 0, rangeBonus: true, enemy: env.enemy
+          enemyDef: cDef, elemAdv: true, rangeBonus: true, enemy: env.enemy
         });
         const note = isB2Other ? '※B2枠重複のためアニス：スター(B1)のみ適用' : '';
         return pack(r, note);
@@ -1583,12 +1594,14 @@
       const spanTxt = env.span === 'raid180' ? '180秒 / 9バースト' : '平均1周期 / 20秒';
       const sfbTxt = env.skillFb ? 'スキルFB+50%あり' : 'スキルFBなし（NIKKE実戦）';
       const presetTitles = {
+        pure_catalog: `${filterTxt}性能比較 - 純カタログスペック（OL0・リロ0・倍率1.0・${spanTxt}）`,
         solo_ammo100_nocore: `${filterTxt}性能比較 - 射撃場・単体 装弾+100% コア無し（${spanTxt}）`,
         solo_ammo100_core: `${filterTxt}性能比較 - 射撃場・単体 装弾+100% コア有り（${spanTxt}）`,
         anis_crown: `${filterTxt}性能比較 - スターアニス＋クラウン編成 装弾+100% ${enemyTxt}（${spanTxt}）`,
         max_ol_squad: `${filterTxt}性能比較 - 最適オバロ＆最高編成ランキング（射撃場・${spanTxt}）`
       };
       const presetSubs = {
+        pure_catalog: `※射撃場(敵防御100)・OL0%・リロ0%・外部バフなし・射撃レート補正1.0倍固定・有利(×1.1)＆非有利(×1.0)の2本表示・${sfbTxt}`,
         solo_ammo100_nocore: `※射撃場(敵防御100)・装弾+100%・リロ速30%・外部バフなし・有利(×1.1)＆非有利(×1.0)の2本表示・適正距離+30%・${sfbTxt}`,
         solo_ammo100_core: `※射撃場(敵防御100)・装弾+100%・リロ速30%・コアヒット有り・有利(×1.1)＆非有利(×1.0)の2本表示・適正距離+30%・${sfbTxt}`,
         anis_crown: `※射撃場(敵防御100)・装弾+100%・アニス：スター(S2攻35.01%/攻ダメ34%)＋クラウン(S1攻64.51%/リロ44.35%/攻ダメ57.23%)・${sfbTxt}`,
@@ -1601,10 +1614,9 @@
       const rawEntries = [];
       filtered.forEach(c => {
         rawEntries.push({ c, m: calcRankPresetChar(c), isDuo: false });
-        const desc = `${c.name || ''} ${c.s1Analysis || ''} ${c.summary || ''}`;
-        const canDuoLib = (env.showDuo !== false) && env.rankPreset !== 'max_ol_squad' && !c.fixedCharge && (c.id === 'neon_vision_eye' || /ブラックシャドウ/.test(desc));
+        const canDuoLib = (env.showDuo !== false) && env.rankPreset !== 'max_ol_squad' && env.rankPreset !== 'pure_catalog' && !c.fixedCharge && c.burst === 'III' && c.id !== 'liberalio' && (c.weapon === 'RL' || c.weapon === 'SR');
         if (canDuoLib) {
-          const libBuff = { chgSpd: 15.5, reloadSpd: 30 };
+          const libBuff = { chgSpd: 15.5, chgSpdAbs: 0.19, reloadSpd: 30 };
           const totB = Math.max(1, (Number(c.cntStrong) || 0) + (Number(c.cntWeak) || 0) + (Number(c.cntOther) || 0));
           const sc = v => env.span === 'avg20' ? v / totB : v;
           if (env.rankPreset === 'solo_ammo100_nocore' || env.rankPreset === 'solo_ammo100_core') {
@@ -1617,10 +1629,10 @@
               isDuo: true
             });
           } else if (env.rankPreset === 'anis_crown') {
-            const r = calcCharAdvanced(c, { ol: { ammo: 100 }, buff: { atk: 71.66, dmg: 91.23, chgSpd: 15.5, reloadSpd: 74.35, projExpDmg: 92.03 }, enemyDef: 100, elemAdv: false, rangeBonus: true, enemy: env.enemy });
+            const r = calcCharAdvanced(c, { ol: { ammo: 100 }, buff: { atk: 71.66, dmg: 91.23, chgSpd: 15.5, chgSpdAbs: 0.19, reloadSpd: 74.35, projExpDmg: 92.03 }, enemyDef: 100, elemAdv: true, rangeBonus: true, enemy: env.enemy });
             rawEntries.push({
               c: { ...c, name: `${c.name} ＋ リバーレリオ` },
-              m: { total: sc(r.total), sumSelf: sc(r.sumSelf), sumOther: sc(r.sumOther), sumOut: sc(r.sumOut), condNote: '※スターアニス＋クラウン＋リバーレリオ（チャ速+12.74%発動者基準）' },
+              m: { total: sc(r.total), sumSelf: sc(r.sumSelf), sumOther: sc(r.sumOther), sumOut: sc(r.sumOut), condNote: '※スターアニス＋クラウン＋リバーレリオ（チャ速+12.74%発動者基準 / 0.19s短縮）' },
               isDuo: true
             });
           }
@@ -1638,7 +1650,7 @@
         : '';
       $('rankingBarsContainer').innerHTML = list.map((item, idx) => {
         const pct = Math.max(4, (item.m.total / maxVal) * 100);
-        const barColor = item.c.highlight ? (item.c.weapon === 'SR' ? 'bg-amber-500' : 'bg-red-600') : 'bg-cyan-500';
+        const barColor = CODE_COLOR[item.c.code] || 'bg-cyan-500';
         if (item.m.dualBar) {
           const pctNon = Math.max(3, (item.m.nonAdvTotal / maxVal) * 100);
           return `
@@ -2097,38 +2109,63 @@
       { id: 'sup_dorothy_goddess', charId: 'dorothy_goddess', name: '神ドロシー（B2・発動者基準攻+80% / 攻ダメ+50%）', shortName: '神ドロシー', burst: 'II', charClass: '支援型', buff: { atk: 66.72, dmg: 50, chgSpd: 0, reloadSpd: 0, vuln: 0, critRate: 0, critDmg: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.85 },
       { id: 'sup_maid_mast', groupKey: 'maid_mast', name: 'メイドマスト（置物・分配ダメ+30.06% / リロ+30.08%）', shortName: 'メイドマスト', burst: 'FLEX', charClass: '支援型', buff: { atk: 0, dmg: 0, chgSpd: 0, reloadSpd: 30.08, vuln: 0, critRate: 0, critDmg: 0, distDmg: 30.06, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.22 },
       { id: 'sup_maid_mast_b2', groupKey: 'maid_mast', name: 'メイドマスト（B2主運用・攻+40.1% / 攻ダメ+15% / クリダメ+40% / 分配+30%）', shortName: 'メイドマスト(B2)', burst: 'II', charClass: '支援型', buff: { atk: 33.46, dmg: 15.04, chgSpd: 0, reloadSpd: 30.08, vuln: 0, critRate: 0, critDmg: 40.04, distDmg: 30.06, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.22 },
-      { id: 'sup_liberalio', name: 'リバーレリオ（相棒B3・発動者基準チャ速+12.74%→実効+15.5%）', shortName: 'リバーレリオ', burst: 'III', charClass: '火力型', buff: { atk: 0, dmg: 0, chgSpd: 15.5, reloadSpd: 0, vuln: 0, critRate: 0, critDmg: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.58 },
+      { id: 'sup_liberalio', charId: 'liberalio', name: 'リバーレリオ（相棒B3・発動者基準0.19s短縮 / 黒紅蓮実質+61%）', shortName: 'リバーレリオ', burst: 'III', charClass: '火力型', buff: { atk: 0, dmg: 0, chgSpd: 15.5, chgSpdAbs: 0.19, reloadSpd: 0, vuln: 0, critRate: 0, critDmg: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.58 },
       { id: 'sup_helm', name: '宝物ヘルム（自由枠・攻ダメ+27.87% / クリ率+14.64% / 全体回復）', shortName: '宝物ヘルム', burst: 'FLEX', charClass: '火力型', healsTeam: true, buff: { atk: 0, dmg: 27.87, chgSpd: 0, reloadSpd: 0, vuln: 0, critRate: 14.64, critDmg: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.42 },
       { id: 'sup_t_privaty', name: '宝物プリバティ（自由枠・攻+23.61% / 攻ダメ+20.16% / 被ダメ+10.01% / リロ+51.16% / 装弾-50%）', shortName: '宝物プリバティ', burst: 'FLEX', charClass: '火力型', buff: { atk: 23.61, dmg: 20.16, chgSpd: 0, reloadSpd: 51.16, vuln: 10.01, critRate: 0, critDmg: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: -50.66 }, dpsScale: 0.36 },
       { id: 'sup_sanis', name: '水着アニス（電撃相棒・リロ速+50% / 攻+55%）', shortName: '水着アニス', burst: 'III', charClass: '支援型', codeOnly: '電撃', buff: { atk: 55, dmg: 0, chgSpd: 0, reloadSpd: 50, vuln: 0, critRate: 0, critDmg: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.52 },
-      { id: 'sup_blanc', name: 'ブラン（B2・敵被ダメ+39% / 全体回復）', shortName: 'ブラン', burst: 'II', charClass: '防御型', healsTeam: true, buff: { atk: 0, dmg: 0, chgSpd: 0, reloadSpd: 0, vuln: 39, critRate: 0, critDmg: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.10 }
+      { id: 'sup_blanc', name: 'ブラン（B2・敵被ダメ+39% / 全体回復）', shortName: 'ブラン', burst: 'II', charClass: '防御型', healsTeam: true, buff: { atk: 0, dmg: 0, chgSpd: 0, reloadSpd: 0, vuln: 39, critRate: 0, critDmg: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.10 },
+      { id: 'sup_little_mermaid', charId: 'char_1798642205989_30', name: 'リトルマーメイド（B1・全体攻ダメ+14.13% / CT短縮）', shortName: 'リトルマーメイド', burst: 'I', charClass: '支援型', buff: { atk: 0, dmg: 14.13, chgSpd: 0, reloadSpd: 0, vuln: 0, critRate: 0, critDmg: 0, coreDmg: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.30 },
+      { id: 'sup_miranda_t', name: '宝物ミランダ（B1・攻+40.4% / 全体クリダメ+32.99% ※BS2体+56.23%・1発クリ率除外）', shortName: '宝物ミランダ', burst: 'I', charClass: '支援型', buff: { atk: 40.4, dmg: 0, chgSpd: 0, reloadSpd: 0, vuln: 0, critRate: 0, critDmg: 32.99, coreDmg: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.16 },
+      { id: 'sup_nayuta', charId: 'char_1798642093264_173', name: 'ナユタ（B2・発動者基準攻+30.16% / 攻ダメ+35.45% / コア+25.15%）', shortName: 'ナユタ', burst: 'II', charClass: '支援型', healsTeam: false, buff: { atk: 25.15, dmg: 35.45, chgSpd: 0, reloadSpd: 0, vuln: 0, critRate: 0, critDmg: 0, coreDmg: 25.15, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.55 },
+      { id: 'sup_anchor_im', name: 'アンカー：IM（B2・攻+35.02% / リロ+40.04% / 分配+30.04%）', shortName: 'アンカーIM', burst: 'II', charClass: '防御型', healsTeam: true, buff: { atk: 25.21, dmg: 0, chgSpd: 0, reloadSpd: 40.04, vuln: 0, critRate: 0, critDmg: 0, coreDmg: 0, distDmg: 30.04, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.18 },
+      { id: 'sup_naga', name: 'ナガ（自由枠・コアダメ最大+125.24% / 全体回復）', shortName: 'ナガ', burst: 'FLEX', charClass: '支援型', healsTeam: true, buff: { atk: 0, dmg: 0, chgSpd: 0, reloadSpd: 0, vuln: 0, critRate: 0, critDmg: 0, coreDmg: 125.24, distDmg: 0, projExpDmg: 0, ammoPenalty: 0 }, dpsScale: 0.18 }
     ];
 
     function getOptimalOlFor(c) {
       if (!c) return { atk: 45, elem: 80, ammo: 100, chgSpd: 0, chgDmg: 0, critDmg: 0 };
-      if (c.id === 'neon_vision_eye' || c.weapon === 'RL') return { atk: 45, elem: 80, ammo: 100, chgSpd: 20, chgDmg: 15, critDmg: 0 };
+      // 検証済みキャラ別の個別最適OLルール
+      if (c.id === 'scarlet_black_shadow') return { atk: 45, elem: 80, ammo: 80, chgSpd: 8.6, chgDmg: 0, critDmg: 0 };
+      if (c.id === 'char_1798642093264_173') return { atk: 45, elem: 80, ammo: 0, chgSpd: 0, chgDmg: 35, critDmg: 0 };
+      if (c.id === 'dorothy_goddess') return { atk: 45, elem: 80, ammo: 0, chgSpd: 0, chgDmg: 0, critDmg: 40 };
+      if (c.id === 'anis_star') return { atk: 45, elem: 80, ammo: 120, chgSpd: 0, chgDmg: 0, critDmg: 35 };
+      if (c.id === 'char_1798641602344_897') return { atk: 30, elem: 80, ammo: 0, chgSpd: 0, chgDmg: 40, critDmg: 15 };
+      if (c.id === 'char_1798642579606_134') return { atk: 30, elem: 80, ammo: 0, chgSpd: 0, chgDmg: 0, critDmg: 45 };
+      if (c.id === 'char_1798641930087_161') return { atk: 45, elem: 80, ammo: 180, chgSpd: 10, chgDmg: 0, critDmg: 0 };
+      if (c.id === 'cinderella_cw_mg') return { atk: 45, elem: 80, ammo: 140, chgSpd: 0, chgDmg: 0, critDmg: 25 };
       if (c.fixedCharge || c.id === 'cinderella_cw_sr') return { atk: 45, elem: 80, ammo: 60, chgSpd: 0, chgDmg: 40, critDmg: 0 };
+      if (c.id === 'neon_vision_eye' || c.weapon === 'RL') return { atk: 45, elem: 80, ammo: 100, chgSpd: 20, chgDmg: 15, critDmg: 0 };
       if (c.weapon === 'SR') return { atk: 45, elem: 80, ammo: 60, chgSpd: 18, chgDmg: 30, critDmg: 0 };
       if (c.weapon === 'MG') return { atk: 45, elem: 80, ammo: 150, chgSpd: 0, chgDmg: 0, critDmg: 20 };
       return { atk: 45, elem: 80, ammo: 100, chgSpd: 0, chgDmg: 0, critDmg: 15 };
     }
 
-    function calcCharAdvanced(c, { ol = {}, buff = {}, enemyDef = 31000, elemAdv = true, rangeBonus = true, enemy = 'no_core' } = {}) {
+    function calcCharAdvanced(c, { ol = {}, buff = {}, enemyDef = 31000, elemAdv = true, rangeBonus = true, enemy = 'no_core', pureCatalog = false } = {}) {
       const o = { atk: 0, elem: 0, ammo: 0, chgSpd: 0, chgDmg: 0, critDmg: 0, ...ol };
-      const b = { atk: 0, dmg: 0, chgSpd: 0, chgDmg: 0, reloadSpd: 0, critRate: 0, critDmg: 0, vuln: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0, ...buff };
+      const b = { atk: 0, dmg: 0, chgSpd: 0, chgSpdAbs: 0, chgDmg: 0, reloadSpd: 0, critRate: 0, critDmg: 0, vuln: 0, coreDmg: 0, distDmg: 0, projExpDmg: 0, ammoPenalty: 0, ...buff };
 
       const classRatio = c.charClass === '支援型' ? (Number(env.supportRatio) || 0.834)
         : (c.charClass === '防御型' ? (Number(env.defenderRatio) || 0.720) : 1.0);
       const baseAtkRef = 160000 * classRatio;
       const effAmmo = Math.max(0, (Number(o.ammo) || 0) + (Number(b.ammoPenalty) || 0));
       const allDesc = `${c.name || ''} ${c.s1Analysis || ''} ${c.s2Analysis || ''} ${c.bsAnalysis || ''} ${c.summary || ''}`;
-      const hasDistDmg = Boolean(c.distDamage) || /分配ダメージ|ブラックシャドウ/.test(allDesc);
-      const hasShotTrigger = Boolean(c.shotTriggerSkill) || /ブラックシャドウ|フルチャージ.*命中|攻撃するたび|発ごと/.test(allDesc);
+      const hasDistDmg = typeof c.distDamage === 'boolean' ? c.distDamage : /分配ダメージ|ブラックシャドウ/.test(allDesc);
+      const hasShotTrigger = typeof c.shotTriggerSkill === 'boolean' ? c.shotTriggerSkill : /ブラックシャドウ|フルチャージ.*命中|攻撃するたび|発ごと/.test(allDesc);
 
       // 60F interval & charge speed / ammo uptime model
       let shotRateMult = 1.0;
       let effChgSpd = 0;
-      if (c.weapon === 'RL' || c.weapon === 'SR') {
+      if (pureCatalog) {
+        shotRateMult = 1.0;
+      } else if (c.id === 'scarlet_black_shadow') {
+        // 黒紅蓮実測モデル：硬直0.43s＋チャージ0.30s（素13.7発/10s基準、リバレの0.19s短縮で最大21発）
+        const olChg = Math.min(0.50, (Number(o.chgSpd) || 0) / 100);
+        const libAbs = Number(b.chgSpdAbs) > 0 ? Number(b.chgSpdAbs) : ((Number(b.chgSpd) || 0) >= 15 ? 0.19 : 0);
+        const baseShots10s = 10.0 / (0.43 + 0.30);
+        const chgTime = Math.max(0.04, 0.30 * (1 - olChg) - libAbs);
+        const shots10s = Math.min(21.0, 10.0 / (0.43 + chgTime));
+        effChgSpd = olChg + (libAbs > 0 ? 0.61 : 0);
+        shotRateMult = shots10s / baseShots10s;
+      } else if (c.weapon === 'RL' || c.weapon === 'SR') {
         if (!c.fixedCharge) {
           effChgSpd = Math.min(0.65, ((Number(o.chgSpd) || 0) + (Number(b.chgSpd) || 0)) / 100);
           const stdInterval = 0.368 + 1.0;
@@ -2143,30 +2180,38 @@
         shotRateMult = Math.min(1.14, Math.max(0.74, 0.86 + effAmmo * 0.0022 + (Number(b.reloadSpd) || 0) * 0.002));
       }
 
-      const elemMult = elemAdv ? (1.1 + (Number(o.elem) || 0) / 100) : 1.0;
       const critRate = Math.min(1.0, 0.15 + (Number(b.critRate) || 0) / 100);
       const critBonus = critRate * (0.50 + ((Number(o.critDmg) || 0) + (Number(b.critDmg) || 0)) / 100);
-      const chgDmgMult = (c.weapon === 'RL' || c.weapon === 'SR')
-        ? (1 + ((Number(o.chgDmg) || 0) + (Number(b.chgDmg) || 0)) / 250)
-        : 1.0;
       const rangeAdd = rangeBonus ? 0.30 : 0;
 
-      const phaseVal = ({ atk, dmg, skill, burstNuke = 0, specSkill = 0, specType = 'none', isFb = true, phaseType = 'p1' }) => {
+      const phaseVal = ({ atk, dmg, elem = 0, skill, burstNuke = 0, specSkill = 0, specType = 'none', isFb = true, phaseType = 'p1' }) => {
+        const p1ChgExtra = phaseType === 'p1' ? (Number(c.p1ChgDmg) || 0) : 0;
+        const chgDmgMult = (c.weapon === 'RL' || c.weapon === 'SR')
+          ? (1 + ((Number(o.chgDmg) || 0) + (Number(b.chgDmg) || 0) + p1ChgExtra) / 250)
+          : 1.0;
+        const normPhaseMult = (phaseType === 'p1' && Number(c.p1NormMult) > 0) ? Number(c.p1NormMult) : 1.0;
+        const elemMult = elemAdv ? (1.1 + ((Number(o.elem) || 0) + (Number(elem) || 0)) / 100) : 1.0;
         const extAtkUptime = phaseType === 'p1' ? 1.0 : (phaseType === 'p2' ? 0.60 : 0.20);
         const extDmgUptime = phaseType === 'p1' ? 1.0 : (phaseType === 'p2' ? 0.90 : 0.35);
         const extOtherUptime = phaseType === 'p1' ? 1.0 : (phaseType === 'p2' ? 0.85 : 0.30);
 
         const totalAtkPct = (Number(atk) || 0) + (Number(o.atk) || 0) + (Number(b.atk) || 0) * extAtkUptime;
         const effAtkRatio = Math.max(0.15, (baseAtkRef * (1 + totalAtkPct / 100) - enemyDef) / 160000);
+        // 分配ダメージは敵防御力を無視する仕様
+        const distAtkRatio = Math.max(0.15, (baseAtkRef * (1 + totalAtkPct / 100)) / 160000);
         const coreDmgExtra = (enemy === 'core' && Number(c.coreHitDmgBuff)) ? Number(c.coreHitDmgBuff) : 0;
         const vulnSelf = (phaseType === 'p1' || !c.selfVulnP1Only) ? (Number(c.selfVuln) || 0) : 0;
-        const vulnMult = 1 + ((Number(b.vuln) || 0) * extOtherUptime + vulnSelf) / 100;
+        const vulnBase = (Number(b.vuln) || 0) * extOtherUptime + vulnSelf;
+        const vulnMult = 1 + vulnBase / 100;
+        // 分配ダメージバフは「受けるダメージ▲」デバフ枠に加算（独立乗算ではない）
+        const distVulnMult = 1 + (vulnBase + (hasDistDmg ? (Number(b.distDmg) || 0) * extOtherUptime : 0)) / 100;
         const selfDmgForNorm = c.skillDmgOnly ? 0 : (Number(dmg) || 0);
         const normDmgMult = (1 + (selfDmgForNorm + coreDmgExtra + (Number(b.dmg) || 0) * extDmgUptime) / 100) * vulnMult;
-        const skillDmgMult = (1 + ((Number(dmg) || 0) + coreDmgExtra + (Number(b.dmg) || 0) * extDmgUptime) / 100) * vulnMult;
+        const skillDmgMultBase = 1 + ((Number(dmg) || 0) + (Number(b.dmg) || 0) * extDmgUptime) / 100;
+        const skillDmgMult = skillDmgMultBase * distVulnMult;
         const fbAdd = isFb ? 0.50 : 0;
         const coreAdd = enemy === 'core'
-          ? Math.max(0, ((Number(c.baseCoreMult) || 200) - 100) / 100) + (Number(c.selfCoreBuff) || 0) / 100
+          ? Math.max(0, ((Number(c.baseCoreMult) || 200) - 100) / 100) + (Number(c.selfCoreBuff) || 0) / 100 + (Number(b.coreDmg) || 0) * extOtherUptime / 100
           : 0;
         const normCommon = 1 + fbAdd + critBonus + coreAdd + rangeAdd;
         const pierceHits = (enemy === 'pierce' && c.pierce) ? 2.0 : 1.0;
@@ -2175,26 +2220,29 @@
           : 1.0;
 
         const projMult = c.weapon === 'RL' ? (1 + (Number(b.projExpDmg) || 0) * extOtherUptime / 100 * 0.35) : 1.0;
-        const distMult = hasDistDmg ? (1 + (Number(b.distDmg) || 0) * extOtherUptime / 100) : 1.0;
-        const norm = (Number(c.baseShots) || 0) * shotRateMult * (Number(c.weaponMult) || 0) * effAtkRatio * normDmgMult * normCommon * chgDmgMult * projMult * pierceHits * partsMult * elemMult;
+        const norm = (Number(c.baseShots) || 0) * shotRateMult * (Number(c.weaponMult) || 0) * normPhaseMult * effAtkRatio * normDmgMult * normCommon * chgDmgMult * projMult * pierceHits * partsMult * elemMult;
         const skillMult = hasShotTrigger ? shotRateMult : 1.0;
         const skillCommon = 1 + (env.skillFb ? fbAdd : 0) + critBonus;
-        const sk = (Number(skill) || 0) * skillMult * effAtkRatio * skillDmgMult * distMult * skillCommon * elemMult;
+        const skAtkRatio = hasDistDmg ? distAtkRatio : effAtkRatio;
+        const sk = (Number(skill) || 0) * skillMult * skAtkRatio * skillDmgMult * skillCommon * elemMult;
 
         let sp = 0;
         if (specType === 'core_only' && enemy === 'core') {
-          sp = (Number(specSkill) || 0) * effAtkRatio * skillDmgMult * (1 + (env.skillFb ? fbAdd : 0) + critBonus + 1.0 + (Number(c.selfCoreBuff) || 0) / 100) * elemMult;
+          sp = (Number(specSkill) || 0) * effAtkRatio * skillDmgMult * (1 + (env.skillFb ? fbAdd : 0) + critBonus + 1.0 + (Number(c.selfCoreBuff) || 0) / 100 + (Number(b.coreDmg) || 0) * extOtherUptime / 100) * elemMult;
         } else if (specType === 'parts_aoe') {
           sp = (Number(specSkill) || 0) * effAtkRatio * skillDmgMult * skillCommon * (enemy === 'pierce' ? 2.0 : 1.0) * elemMult;
         }
-        const nk = (Number(burstNuke) || 0) * effAtkRatio * skillDmgMult * distMult * (1 + critBonus) * elemMult;
+        const nukeFbAdd = (env.skillFb && !c.burstNoFb) ? fbAdd : 0;
+        const nukeCommon = 1 + nukeFbAdd + critBonus;
+        const nkAtkRatio = hasDistDmg ? distAtkRatio : effAtkRatio;
+        const nk = (Number(burstNuke) || 0) * nkAtkRatio * skillDmgMult * nukeCommon * elemMult;
         return norm + sk + sp + nk;
       };
 
-      const p1s = phaseVal({ atk: c.p1Atk, dmg: c.p1Dmg, skill: c.p1Skill, burstNuke: c.p1BurstNuke, specSkill: c.p1SpecSkill, specType: c.p1SpecType, isFb: true, phaseType: 'p1' });
-      const p1w = phaseVal({ atk: c.p1wAtk, dmg: c.p1wDmg, skill: c.p1wSkill, isFb: true, phaseType: 'p1' });
-      const p2 = phaseVal({ atk: c.p2Atk, dmg: c.p2Dmg, skill: c.p2Skill, isFb: true, phaseType: 'p2' });
-      const p3 = phaseVal({ atk: c.p3Atk, dmg: c.p3Dmg, skill: c.p3Skill, isFb: false, phaseType: 'p3' });
+      const p1s = phaseVal({ atk: c.p1Atk, dmg: c.p1Dmg, elem: c.p1Elem, skill: c.p1Skill, burstNuke: c.p1BurstNuke, specSkill: c.p1SpecSkill, specType: c.p1SpecType, isFb: true, phaseType: 'p1' });
+      const p1w = phaseVal({ atk: c.p1wAtk, dmg: c.p1wDmg, elem: c.p1wElem, skill: c.p1wSkill, isFb: true, phaseType: 'p1' });
+      const p2 = phaseVal({ atk: c.p2Atk, dmg: c.p2Dmg, elem: c.p2Elem, skill: c.p2Skill, isFb: true, phaseType: 'p2' });
+      const p3 = phaseVal({ atk: c.p3Atk, dmg: c.p3Dmg, elem: c.p3Elem, skill: c.p3Skill, isFb: false, phaseType: 'p3' });
 
       const nS = Math.max(0, Number(c.cntStrong) || 0);
       const nW = Math.max(0, Number(c.cntWeak) || 0);
@@ -2318,7 +2366,7 @@
             vuln: Math.max(0, totalBuff.vuln - (ch.id === 'marian_queen' ? 5.05 : 0))
           };
           const r = calcCharAdvanced(ch, { ol, buff: selfExcludedBuff, enemyDef: sqState.enemyDef, elemAdv: sqState.elemAdv, rangeBonus: sqState.rangeBonus, enemy: sqState.enemy });
-          return { name: ch.name, sub: `B${ch.burst}・${ch.weapon}・${ch.charClass}`, dmg: r.total, color: ch.highlight ? 'bg-pink-600' : 'bg-cyan-500' };
+          return { name: ch.name, sub: `B${ch.burst}・${ch.weapon}・${ch.charClass}`, dmg: r.total, color: CODE_COLOR[ch.code] || 'bg-cyan-500' };
         } else {
           const u = m.data;
           const baseRef = 320000 * (sqState.useOptimalOl ? 1.85 : 1.0) * (sqState.elemAdv ? 1.1 : 1.0);
